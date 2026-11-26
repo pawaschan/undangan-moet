@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Undangan Silaturahmi Angkatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="em" viewBox="0 0 100 100" fill="none">
+      <path d="M84 68.5A38 38 0 1 1 54.5 12.6" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      <line x1="15" y1="50" x2="49" y2="50" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M52 84V21L70 53L88 21V84" stroke="#fff" stroke-width="10.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    </symbol>
+  </svg>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <nav class="wrap">
+      <a class="brand" href="#hero">
+        <span class="logo"><svg><use href="#em"/></svg></span>
+        <span id="brandName"></span>
+      </a>
+      <div class="navlinks">
+        <a href="#detail">Detail Acara</a>
+        <a href="#rsvp">Konfirmasi &amp; Ucapan</a>
+        <button class="btn btn-sm" id="copyTop" type="button">Salin Link</button>
+      </div>
+    </nav>
+
+    <main class="wrap hero-main">
+      <div class="badge">
+        <span class="logo"><svg><use href="#em"/></svg></span>
+        <span id="badge"></span>
+      </div>
+      <h1 id="title"></h1>
+      <p class="sub" id="subtitle"></p>
+
+      <div class="facts">
+        <div class="card">
+          <div class="lbl">Hari &amp; Tanggal</div>
+          <b id="heroDate"></b>
+          <small id="heroTime"></small>
+        </div>
+        <div class="card">
+          <div class="lbl">Lokasi Acara</div>
+          <b id="heroVenue"></b>
+          <a class="map-link" id="heroMaps" target="_blank" rel="noopener noreferrer">Lihat di Google Maps ↗</a>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="#detail">Buka Undangan ↓</a>
+        <a class="btn" href="#rsvp">Konfirmasi Kehadiran</a>
+      </div>
+    </main>
+    <p class="hint">Gulir ke bawah untuk melihat rincian dan mengisi konfirmasi kehadiran</p>
+  </header>
+
+  <!-- DETAIL -->
+  <section id="detail">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Waktu &amp; Tempat</p>
+        <h2>Rincian Silaturahmi</h2>
+        <p>Simak jadwal berkumpul, titik lokasi, panduan busana, dan catatan kebersamaan angkatan.</p>
+      </div>
+
+      <div class="card card-lg">
+        <div class="cd-top">
+          <div>
+            <h3>Menuju Hari Pelaksanaan</h3>
+            <p class="muted-sm">Hitung mundur otomatis menuju acara dimulai</p>
+          </div>
+          <span class="tz">Waktu Indonesia Barat (WIB)</span>
+        </div>
+        <div class="cd" id="cd">
+          <div><strong id="cdD">00</strong><span>Hari</span></div>
+          <div><strong id="cdH">00</strong><span>Jam</span></div>
+          <div><strong id="cdM">00</strong><span>Menit</span></div>
+          <div><strong id="cdS">00</strong><span>Detik</span></div>
+        </div>
+        <div class="done" id="cdDone">
+          Acara Sedang Berlangsung / Telah Selesai
+          <p>Terima kasih atas kehadiran dan doa hangat dari seluruh tamu.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div>
+            <div class="ico">📅</div>
+            <h3>Jadwal Acara</h3>
+            <p class="strong" id="dDate"></p>
+            <p id="dTime"></p>
+            <p>Registrasi dan ramah tamah dibuka 30 menit sebelum acara dimulai.</p>
+          </div>
+          <button class="btn" id="ics" type="button">⬇ Tambah ke Kalender (.ics)</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="ico">📍</div>
+            <h3>Lokasi Tempat</h3>
+            <p class="strong" id="dVenue"></p>
+            <p id="dAddr"></p>
+            <a class="map-link" id="dMapsLink" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="row">
+            <button class="btn" id="copyAddr" type="button">Salin Lokasi</button>
+            <a class="btn primary" id="maps" target="_blank" rel="noopener noreferrer">Buka Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="ico">✨</div>
+            <h3>Busana &amp; Catatan</h3>
+            <p class="strong" id="dDress"></p>
+            <p>Nyaman dipakai bersantai dan berfoto bersama. Boleh membawa kenang-kenangan angkatan untuk dibagikan.</p>
+          </div>
+          <div class="note"><b>Catatan Angkatan:</b> <span id="dNote"></span></div>
+        </div>
+      </div>
+
+      <!-- PETA EMBED -->
+      <div class="card map-card">
+        <iframe id="mapFrame" title="Peta lokasi acara" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Konfirmasi &amp; Doa</p>
+        <h2>Ucapan Angkatan</h2>
+        <p>Kabari teman-teman tentang kehadiranmu dan tinggalkan salam hangat di papan ucapan.</p>
+      </div>
+
+      <div class="stats" id="publicStats" style="display:none">
+        <div class="card"><b id="sTotal">0</b><span>Total Konfirmasi</span></div>
+        <div class="card"><b id="sHadir" class="c-brand">0</b><span>Estimasi Tamu Hadir</span></div>
+        <div class="card"><b id="sRagu" class="c-accent">0</b><span>Masih Ragu</span></div>
+        <div class="card"><b id="sTidak" class="c-muted">0</b><span>Berhalangan</span></div>
+      </div>a
+
+      <div class="split">
+        <div class="card card-lg">
+          <h3 class="h-md">Kirim Konfirmasi</h3>
+          <p class="muted-xs">Semua kolom bertanda bintang wajib diisi.</p>
+
+          <form id="form" novalidate>
+            <div>
+              <label class="f" for="name">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="name" maxlength="80" placeholder="">
+              <p class="err" id="eName">Mohon masukkan nama lengkap Anda.</p>
+            </div>
+            <div>
+              <label class="f" for="cohort">Angkatan / Kelas <span class="req">*</span></label>
+              <input type="text" id="cohort" maxlength="80" placeholder="">
+              <p class="err" id="eCohort">Mohon isi angkatan atau kelas Anda.</p>
+            </div>
+            <div>
+              <label class="f" for="guests">Jumlah Tamu <span class="req">*</span></label>
+              <select id="guests">
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+                <option value="3">3 Orang</option>
+                <option value="4">4 Orang</option>
+                <option value="0">0 Orang (Berhalangan)</option>
+              </select>
+            </div>
+            <div>
+              <span class="f-t">Konfirmasi Kehadiran <span class="req">*</span></span>
+              <div class="seg">
+                <label><input type="radio" name="att" value="Hadir" checked><span>Hadir</span></label>
+                <label><input type="radio" name="att" value="Masih Ragu"><span>Masih Ragu</span></label>
+                <label><input type="radio" name="att" value="Tidak Hadir"><span>Tidak Hadir</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="f" for="msg">Ucapan / Doa <span class="req">*</span></label>
+              <textarea id="msg" rows="3" maxlength="500" placeholder="Tuliskan harapan, doa, atau pesan hangat…"></textarea>
+              <p class="err" id="eMsg">Mohon tuliskan ucapan atau doa singkat.</p>
+            </div>
+            <button class="btn primary btn-block" id="submitBtn" type="submit">Kirim Konfirmasi &amp; Ucapan</button>
+          </form>
+        </div>
+
+        <div class="card card-lg">
+          <div class="list-top">
+            <div>
+              <h3 id="boardTitle">Ucapan Angkatan</h3>
+              <p class="muted-xs" id="storageNote">Memuat data…</p>
+            </div>
+            <div class="filters" id="filters" style="display:none">
+              <button class="on" data-f="Semua" type="button">Semua</button>
+              <button data-f="Hadir" type="button">Hadir</button>
+              <button data-f="Masih Ragu" type="button">Masih Ragu</button>
+              <button data-f="Tidak Hadir" type="button">Tidak Hadir</button>
+            </div>
+          </div>
+
+          <div id="adminPanel" style="display:none;margin-bottom:14px;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:rgba(0,0,0,.02);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:13px;">Rekap Kehadiran</strong>
+              <button class="btn btn-sm" id="adminLogout" type="button" style="padding:4px 10px;font-size:12px;">Keluar Admin</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;">
+              <div>Hadir: <b id="aHadir">0</b> (<span id="aOrang">0</span> org)</div>
+              <div>Ragu: <b id="aRagu">0</b></div>
+              <div>Tidak Hadir: <b id="aTidak">0</b></div>
+            </div>
+          </div>
+
+          <div id="list"></div>
+          <div class="empty" id="empty">Belum ada data untuk kategori ini.<br>Jadilah yang pertama mengirim konfirmasi dan ucapan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo logo-sm"><svg><use href="#em"/></svg></span>
+        <span id="footName"></span>
+      </div>
+      <p>Terima kasih atas waktu, kebersamaan, dan doa hangat keluarga besar angkatan. Sampai bertemu di lokasi!</p>
+      <button id="copyFoot" type="button">Salin Tautan Undangan</button>
+      <button id="adminBtn" type="button" style="margin-left:8px;padding:4px 8px;font-size:11px;opacity:.45;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer;">Admin</button>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

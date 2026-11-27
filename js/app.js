@@ -433,23 +433,28 @@
   }
 
   // ---------- Event binding ----------
+  function on(id, ev, fn) {
+    var el = $(id);
+    if (el) el.addEventListener(ev, fn);
+  }
+
   function bind() {
     var link = function () { return location.href.split('#')[0]; };
     ['copyTop', 'copyFoot'].forEach(function (id) {
-      $(id).addEventListener('click', function () { copy(link(), 'Tautan undangan disalin.'); });
+      on(id, 'click', function () { copy(link(), 'Tautan undangan disalin.'); });
     });
-    $('copyAddr').addEventListener('click', function () {
+    on('copyAddr', 'click', function () {
       copy(EV.venue + ' — ' + EV.mapsUrl, 'Lokasi dan tautan Maps disalin.');
     });
-    $('ics').addEventListener('click', downloadIcs);
+    on('ics', 'click', downloadIcs);
 
-    $('adminBtn').addEventListener('click', promptAdmin);
-    $('adminLogout').addEventListener('click', function () {
+    on('adminBtn', 'click', promptAdmin);
+    on('adminLogout', 'click', function () {
       setAdmin(false);
       toast('Kembali ke tampilan tamu.');
     });
 
-    $('filters').addEventListener('click', function (e) {
+    on('filters', 'click', function (e) {
       var b = e.target.closest('button');
       if (b && isAdmin) setFilter(b.dataset.f);
     });
@@ -457,12 +462,13 @@
     document.querySelectorAll('input[name=att]').forEach(function (r) {
       r.addEventListener('change', function (e) {
         var g = $('guests');
+        if (!g) return;
         if (e.target.value === 'Tidak Hadir') g.value = '0';
         else if (g.value === '0') g.value = '1';
       });
     });
 
-    $('form').addEventListener('submit', handleSubmit);
+    on('form', 'submit', handleSubmit);
   }
 
   // ---------- Start ----------

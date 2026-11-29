@@ -23,7 +23,8 @@ window.APP_CONFIG = {
     mapsQuery: 'Rumah Chandra',
 
     dress: 'senyaman nya asalkan rapih dan sopan',
-    note: 'Terbuka untuk seluruh rekan satu angkatan dari semua kelas.'
+    note: 'Terbuka untuk seluruh rekan satu angkatan dari semua kelas.',
+    htm: 'Rp50.000'
   },
 
   // Isi dari Supabase → Project Settings → API.

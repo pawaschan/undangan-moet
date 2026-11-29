@@ -84,6 +84,7 @@
 
     $('dDress').textContent = EV.dress;
     $('dNote').textContent = EV.note;
+    $('dHtm').textContent = EV.htm || '-';
     document.title = 'Undangan ' + EV.title + ' • ' + EV.venue;
   }
 
